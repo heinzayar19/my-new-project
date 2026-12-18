@@ -671,7 +671,8 @@ export default function Portfolio() {
 
   {/* Category Filters  */}
    
-  <div className="relative z-0 flex flex-wrap items-center gap-3 mb-10 border-b border-black/5 dark:border-white/10 pb-6">
+
+  <div className="relative z-0 isolate flex flex-wrap items-center gap-3 mb-10 border-b border-black/5 dark:border-white/10 pb-6">
   {categories.map((category) => {
     const count =
       category === "All"
@@ -685,7 +686,7 @@ export default function Portfolio() {
         key={category}
         type="button"
         onClick={() => handleCategoryChange(category)}
-        className={`relative z-0 cursor-pointer touch-manipulation px-5 py-3 rounded-full text-sm font-semibold border transition-all duration-300 ${
+        className={`pointer-events-auto relative z-[9999] touch-manipulation cursor-pointer px-5 py-3 rounded-full text-sm font-semibold border transition-all duration-300 ${
           activeCategory === category
             ? "bg-blue-600 text-white border-blue-600"
             : "bg-transparent text-gray-500 dark:text-gray-400 border-black/10 dark:border-white/10 hover:border-blue-500 hover:text-blue-500"
@@ -699,6 +700,7 @@ export default function Portfolio() {
     );
   })}
 </div>
+
 
 
           {/* Project Gallery */}
