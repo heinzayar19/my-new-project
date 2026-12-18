@@ -669,33 +669,37 @@ export default function Portfolio() {
           </div>
 
           {/* Category Filters */}
-          <div className="flex flex-wrap items-center gap-3 mb-10 border-b border-black/5 dark:border-white/10 pb-6">
-            {categories.map((category) => {
-              const count =
-                category === "All"
-                  ? projects.length
-                  : projects.filter(
-                      (project) => project.category === category
-                    ).length;
+          
+{/* Category Filters */}
+<div className="relative z-30 flex flex-wrap items-center gap-3 mb-10 border-b border-black/5 dark:border-white/10 pb-6">
+  {categories.map((category) => {
+    const count =
+      category === "All"
+        ? projects.length
+        : projects.filter(
+            (project) => project.category === category
+          ).length;
 
-              return (
-                <button
-                  key={category}
-                  onClick={() => handleCategoryChange(category)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
-                    activeCategory === category
-                      ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-500/20"
-                      : "bg-transparent text-gray-500 dark:text-gray-400 border-black/10 dark:border-white/10 hover:border-blue-500 hover:text-blue-500"
-                  }`}
-                >
-                  {category}
-                  <span className="ml-2 text-[11px] opacity-70">
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+    return (
+      <button
+        key={category}
+        type="button"
+        onClick={() => handleCategoryChange(category)}
+        className={`relative z-30 touch-manipulation select-none cursor-pointer px-5 py-3 rounded-full text-sm font-semibold transition-all duration-300 border ${
+          activeCategory === category
+            ? "bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-500/20"
+            : "bg-transparent text-gray-500 dark:text-gray-400 border-black/10 dark:border-white/10 hover:border-blue-500 hover:text-blue-500"
+        }`}
+      >
+        {category}
+        <span className="ml-2 text-[11px] opacity-70">
+          {count}
+        </span>
+      </button>
+    );
+  })}
+</div>
+
 
           {/* Project Gallery */}
           {filteredProjects.length > 0 ? (
