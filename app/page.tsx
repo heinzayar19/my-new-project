@@ -832,7 +832,7 @@ export default function Portfolio() {
                 </a>
 
                 <a
-                  href="https://t.me/yourusername"
+                  href="https://t.me/namsyain"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Telegram"
